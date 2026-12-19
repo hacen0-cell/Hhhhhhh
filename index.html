@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10101a">
+<title>NEXORA</title>
+<style>
+:root{--bg:#0c0c14;--panel:#171724;--panel2:#202033;--text:#f5f4fb;--muted:#9998ad;--purple:#9b83ff;--cyan:#69d7df;--green:#64d99b;--pink:#ff83b7;--line:#303044}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% -10%,#39266a 0,transparent 38%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;padding:env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom));}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 18px}.brand{font-size:23px;font-weight:850;letter-spacing:2px}.brand span{color:var(--purple)}.date{color:var(--muted);font-size:12px;margin-top:5px}.avatar{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#a88cff,#ed8fc3);display:grid;place-items:center;font-weight:800;color:#171323}
+h1{font-size:27px;margin:10px 0 5px}.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.card{background:linear-gradient(145deg,rgba(34,33,53,.96),rgba(22,22,34,.96));border:1px solid var(--line);border-radius:22px;padding:17px;margin:13px 0;box-shadow:0 12px 30px #0002}
+.hero{background:linear-gradient(120deg,#6f54cf,#a05ab7 55%,#e27eaa);border:0;padding:20px;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;left:25px;top:10px;font-size:70px;color:#ffffff26}.hero small{color:#f0eaff}.hero h2{font-size:23px;margin:8px 0}.hero p{margin:0;color:#f5eefe;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}.metric{font-size:27px;font-weight:800;margin-top:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metricbox{background:#ffffff0b;border:1px solid #ffffff12;border-radius:17px;padding:13px}
+.progress{height:8px;background:#ffffff1b;border-radius:20px;overflow:hidden;margin:12px 0 4px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#72e0c2,#b69aff);border-radius:20px}
+.section-title{font-weight:750;font-size:17px;margin:22px 2px 10px}.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.emoji{width:43px;height:43px;border-radius:14px;background:var(--panel2);display:grid;place-items:center;font-size:21px}.item-main{flex:1;min-width:0}.item-main b{font-size:14px}.item-main small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.check{border:1px solid #5e5b78;background:#ffffff08;color:white;border-radius:12px;width:35px;height:35px;font-size:17px}.check.done{background:var(--green);border-color:var(--green);color:#092015}
+button{font:inherit;cursor:pointer}.primary{border:0;border-radius:14px;background:var(--purple);color:#fff;padding:12px 16px;font-weight:750}.ghost{border:1px solid var(--line);border-radius:13px;background:#ffffff08;color:var(--text);padding:9px 12px}.full{width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 9px calc(10px + env(safe-area-inset-bottom));background:#11111bee;backdrop-filter:blur(20px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center;padding:4px}nav button span{font-size:20px}nav button.active{color:#b9a8ff}
+.view{display:none}.view.active{display:block}
+input,select{background:#10101a;color:var(--text);border:1px solid var(--line);padding:12px;border-radius:12px;width:100%;font:inherit;margin:6px 0 12px}label{font-size:12px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:end;z-index:10}.modal.show{display:flex}.sheet{background:#1a1a29;border-radius:24px 24px 0 0;padding:22px 18px calc(25px + env(safe-area-inset-bottom));width:100%;border:1px solid var(--line)}.sheet h3{margin-top:0}
+.pill{display:inline-block;padding:6px 10px;border-radius:20px;background:#ffffff12;color:#d8ceff;font-size:11px}
+.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+.toast{position:fixed;top:calc(15px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#29283a;padding:10px 16px;border-radius:20px;display:none;z-index:20;font-size:13px}
+</style>
+</head>
+<body>
+<header><div><div class="brand">NEX<span>ORA</span></div><div class="date" id="today"></div></div><div class="avatar">N</div></header>
+
+<main>
+<section class="view active" id="home">
+<h1>أهلاً بك 👋</h1><div class="sub">خطوة صغيرة اليوم تصنع فرقاً كبيراً غداً.</div>
+<div class="card hero"><small>مساحة التقدم الخاصة بك</small><h2 id="greeting">ابدأ يومك بقوة</h2><p>التزم بعاداتك، وتابع أهدافك، واصنع نسختك الأفضل.</p></div>
+<div class="grid">
+<div class="card metricbox"><div class="muted small">إنجاز اليوم</div><div class="metric" id="todayCount">0/0</div><div class="progress"><i id="todayBar" style="width:0%"></i></div></div>
+<div class="card metricbox"><div class="muted small">سلسلة الأيام 🔥</div><div class="metric" id="streak">0</div><div class="muted small">يوم متواصل</div></div>
+</div>
+<div class="row section-title"><span>عادات اليوم</span><button class="ghost" onclick="openModal('habit')">＋ إضافة</button></div>
+<div class="card" id="homeHabits"></div>
+<div class="row section-title"><span>روتيناتي</span><button class="ghost" onclick="go('routines')">عرض الكل</button></div>
+<div class="card" id="homeRoutines"></div>
+<div class="section-title">أهدافك الحالية 🎯</div><div class="card" id="homeGoals"></div>
+</section>
+
+<section class="view" id="habits">
+<h1>العادات</h1><div class="sub">ابنِ عادات صغيرة وحافظ على استمراريتك.</div>
+<button class="primary full" onclick="openModal('habit')">＋ إضافة عادة جديدة</button>
+<div class="card" id="allHabits"></div>
+</section>
+
+<section class="view" id="routines">
+<h1>الروتين</h1><div class="sub">نظّم أجزاء يومك في خطوات واضحة.</div>
+<button class="primary full" onclick="openModal('routine')">＋ إنشاء روتين</button>
+<div class="card" id="allRoutines"></div>
+<div class="card"><b>⏱ مؤقّت التركيز</b><p class="muted small">جلسة تركيز قصيرة تساعدك على البدء.</p><div class="metric" id="timer" style="text-align:center;font-size:42px">25:00</div><div class="row"><button class="ghost" onclick="timerStart()">ابدأ</button><button class="ghost" onclick="timerPause()">إيقاف</button><button class="ghost" onclick="timerReset()">إعادة</button></div></div>
+</section>
+
+<section class="view" id="goals">
+<h1>الأهداف</h1><div class="sub">حوّل ما تريد تحقيقه إلى تقدم ملموس.</div>
+<button class="primary full" onclick="openModal('goal')">＋ إضافة هدف</button>
+<div class="card" id="allGoals"></div>
+</section>
+
+<section class="view" id="stats">
+<h1>تقدّمك</h1><div class="sub">راجع إنجازاتك واحتفل بكل خطوة.</div>
+<div class="grid">
+<div class="card metricbox"><div class="muted small">إجمالي العادات</div><div class="metric" id="statHabits">0</div></div>
+<div class="card metricbox"><div class="muted small">إنجازات اليوم</div><div class="metric" id="statDone">0</div></div>
+<div class="card metricbox"><div class="muted small">الأهداف</div><div class="metric" id="statGoals">0</div></div>
+<div class="card metricbox"><div class="muted small">الشارات</div><div class="metric" id="badges">0 🏅</div></div>
+</div>
+<div class="card"><b>🏅 إنجازاتك</b><div id="badgeList" class="muted small" style="margin-top:12px">ابدأ بتسجيل عاداتك لتحصل على شارات.</div></div>
+<div class="card"><b>💡 تذكير</b><p class="muted small">الاستمرارية أهم من الكمال. لا بأس إن فاتك يوم؛ عد إلى خطتك في اليوم التالي.</p></div>
+</section>
+</main>
+
+<nav>
+<button class="active" data-go="home" onclick="go('home')"><span>⌂</span>الرئيسية</button>
+<button data-go="habits" onclick="go('habits')"><span>◉</span>العادات</button>
+<button data-go="routines" onclick="go('routines')"><span>◷</span>الروتين</button>
+<button data-go="goals" onclick="go('goals')"><span>◎</span>الأهداف</button>
+<button data-go="stats" onclick="go('stats')"><span>▥</span>التقدم</button>
+</nav>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="row"><h3 id="modalTitle">إضافة</h3><button class="ghost" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='nexora-v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{habits:[{id:1,name:'شرب الماء',emoji:'💧'},{id:2,name:'القراءة',emoji:'📚'},{id:3,name:'المشي',emoji:'🚶'}],routines:[{id:1,name:'روتين الصباح',steps:'الاستيقاظ، ترتيب السرير، شرب الماء'}],goals:[{id:1,name:'إنهاء كتاب',target:10,current:2,unit:'صفحات'}],checks:{},streak:0};
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+function go(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.go===id));render()}
+function done(id){let k=today();data.checks[k]=data.checks[k]||[];let a=data.checks[k];a.includes(id)?data.checks[k]=a.filter(x=>x!==id):a.push(id);save();toast('تم تحديث تقدمك')}
+function habitHTML(h){let is=(data.checks[today()]||[]).includes(h.id);return `<div class="item"><div class="emoji">${h.emoji||'✨'}</div><div class="item-main"><b>${esc(h.name)}</b><small>عادة يومية</small></div><button class="check ${is?'done':''}" onclick="done(${h.id})">${is?'✓':'＋'}</button></div>`}
+function render(){
+let n=data.habits.length,d=(data.checks[today()]||[]).length,p=n?Math.round(d/n*100):0;
+document.getElementById('today').textContent=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('todayCount').textContent=d+'/'+n;document.getElementById('todayBar').style.width=p+'%';
+document.getElementById('streak').textContent=data.streak||0;
+let hh=data.habits.map(h=>habitHTML(h)).join('')||'<div class="empty">لا توجد عادات بعد. أضف عادتك الأولى.</div>';
+['homeHabits','allHabits'].forEach(id=>document.getElementById(id).innerHTML=hh);
+let rr=data.routines.map(r=>`<div class="item"><div class="emoji">🌅</div><div class="item-main"><b>${esc(r.name)}</b><small>${esc(r.steps)}</small></div><button class="ghost" onclick="removeItem('routines',${r.id})">حذف</button></div>`).join('')||'<div class="empty">أنشئ روتينك الأول.</div>';
+document.getElementById('homeRoutines').innerHTML=rr;document.getElementById('allRoutines').innerHTML=rr;
+let gg=data.goals.map(g=>`<div class="item"><div class="emoji">🎯</div><div class="item-main"><b>${esc(g.name)}</b><small>${g.current} من ${g.target} ${esc(g.unit||'')}</small><div class="progress"><i style="width:${Math.min(100,g.current/g.target*100)}%"></i></div><button class="ghost" onclick="goalPlus(${g.id})">＋ تقدّم</button> <button class="ghost" onclick="removeItem('goals',${g.id})">حذف</button></div></div>`).join('')||'<div class="empty">أضف هدفاً تريد تحقيقه.</div>';
+document.getElementById('homeGoals').innerHTML=gg;document.getElementById('allGoals').innerHTML=gg;
+document.getElementById('statHabits').textContent=n;document.getElementById('statDone').textContent=d;document.getElementById('statGoals').textContent=data.goals.length;
+let b=(d>=1?1:0)+(d>=3?1:0)+(p===100&&n>0?1:0);document.getElementById('badges').textContent=b+' 🏅';document.getElementById('badgeList').textContent=b?['🌱 بداية رائعة','🔥 إنجاز ثلاث عادات','🏆 أكملت عادات اليوم'].filter((x,i)=>[d>=1,d>=3,p===100&&n>0][i]).join('   •   '):'أكمل عادة اليوم لتحصل على أول شارة.';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(type){let title={habit:'إضافة عادة',routine:'إنشاء روتين',goal:'إضافة هدف'}[type];document.getElementById('modalTitle').textContent=title;let body='';
+if(type==='habit')body=`<label>اسم العادة</label><input id="fName" placeholder="مثلاً: قراءة 20 دقيقة"><label>رمز تعبيري</label><input id="fEmoji" placeholder="📚" value="✨"><button class="primary full" onclick="addItem('habit')">حفظ العادة</button>`;
+if(type==='routine')body=`<label>اسم الروتين</label><input id="fName" placeholder="روتين المساء"><label>الخطوات</label><input id="fSteps" placeholder="قراءة، ترتيب، تحضير الغد"><button class="primary full" onclick="addItem('routine')">حفظ الروتين</button>`;
+if(type==='goal')body=`<label>اسم الهدف</label><input id="fName" placeholder="مثلاً: تعلم البرمجة"><label>العدد المستهدف</label><input id="fTarget" type="number" min="1" value="10"><label>وحدة القياس</label><input id="fUnit" placeholder="ساعات / صفحات / دروس"><button class="primary full" onclick="addItem('goal')">حفظ الهدف</button>`;
+document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function addItem(type){let name=document.getElementById('fName').value.trim();if(!name)return toast('اكتب اسماً أولاً');let id=Date.now();
+if(type==='habit')data.habits.push({id,name,emoji:document.getElementById('fEmoji').value||'✨'});
+if(type==='routine')data.routines.push({id,name,steps:document.getElementById('fSteps').value});
+if(type==='goal')data.goals.push({id,name,target:Math.max(1,+document.getElementById('fTarget').value||1),current:0,unit:document.getElementById('fUnit').value});
+closeModal();save();toast('تمت الإضافة بنجاح')}
+function removeItem(type,id){if(confirm('هل تريد حذف هذا العنصر؟')){data[type]=data[type].filter(x=>x.id!==id);save()}}
+function goalPlus(id){let g=data.goals.find(x=>x.id===id);if(g){g.current=Math.min(g.target,g.current+1);save();toast('أحسنت! تقدم جديد')}}
+let remaining=1500,interval=null;
+function showTimer(){document.getElementById('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function timerStart(){if(interval)return;interval=setInterval(()=>{if(remaining>0){remaining--;showTimer()}else{timerPause();toast('انتهت جلسة التركيز! أحسنت.')}},1000)}
+function timerPause(){clearInterval(interval);interval=null}
+function timerReset(){timerPause();remaining=1500;showTimer()}
+render();
+</script>
+</body></html>
